@@ -26,14 +26,14 @@ pipeline {
                     steps {
                     echo 'Creating the Apache Container...'
                     sh 'docker run -dit --name app-web-apache -p 9100:80 httpd'
-                    sh 'docker cp "${WORKSPACE}/." app-web-apache:/usr/local/apache2/htdocs/'
+                    sh 'docker cp "${WORKSPACE}/web/." app-web-apache:/usr/local/apache2/htdocs/'
                     }
                 }
                 stage('Create the Nginx container') {
                    steps {
                    echo 'Creating the Apache container...'
                    sh 'docker run -dit --name app-web-nginx -p 9200:80 nginx'
-                   sh 'docker cp "${WORKSPACE}/." app-web-nginx:/usr/share/nginx/html/'       
+                   sh 'docker cp "${WORKSPACE}/web/." app-web-nginx:/usr/share/nginx/html/'       
                    }
                 }       
             }   
